@@ -1,3 +1,4 @@
+import os
 from telegram import Update
 from telegram.ext import (
     ApplicationBuilder,
@@ -7,7 +8,9 @@ from telegram.ext import (
     filters,
 )
 
-TOKEN = "8294963118:AAFt4Jp8QDxNuls-v7oiKPSefDdfFK-FZ-k"
+# Ambil token dari Railway Variables
+TOKEN = os.getenv("8294963118:AAH5LFF7yn8fUhBNUpwerOMLKkwt5M2-GT4")
+
 
 # Rumus debit
 def hitung_debit(h):
@@ -32,11 +35,15 @@ async def hitung(update: Update, context: ContextTypes.DEFAULT_TYPE):
             f"Tinggi air: {h} m\n"
             f"Debit: {Q:.5f} m³/s"
         )
+
     except:
         await update.message.reply_text("Masukkan angka yang benar ❌")
 
 
 def main():
+    if not TOKEN:
+        raise ValueError("TOKEN belum diset di Railway Variables!")
+
     app = ApplicationBuilder().token(TOKEN).build()
 
     app.add_handler(CommandHandler("start", start))
